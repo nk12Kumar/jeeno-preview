@@ -277,7 +277,7 @@
       }
 
       .cards li:last-child {
-        grid-column: 1 / -1;
+        grid-column: auto;
       }
 
       .cards .num {
@@ -531,17 +531,17 @@
           </g>
         </svg>
 
-        <p class="label">version 0.2.0 · windows 11 · free</p>
+        <p class="label">version 0.3.0 · windows 11 · free</p>
         <h1>A sweet machine<br />for your own desk.</h1>
         <p class="lede">
           Jeeno is a small AI assistant that lives on your computer. It talks, remembers what matters,
-          keeps your register of tasks and uses real tools — with no account, no subscription, and
-          nothing leaving your machine but the words you send.
+          keeps your register of tasks, reads the web when a question needs today's answer, and uses real
+          tools — with no account, no subscription, and nothing leaving your machine but the words you send.
         </p>
         <div class="cta">
           <a
             class="btn"
-            href="https://github.com/nk12Kumar/jeeno-preview/releases/latest/download/Jeeno-Portable-0.2.0.exe"
+            href="https://github.com/nk12Kumar/jeeno-preview/releases/latest/download/Jeeno-Portable-0.3.0.exe"
           >
             Download for Windows <small>portable · no install</small>
           </a>
@@ -581,12 +581,17 @@
           <li>
             <span class="num">04</span>
             <h3>Tools</h3>
-            <p>Eight tools ship in the box: remembering, recalling, tasks, the clock and exact arithmetic. Each one is a single file, so adding web search later is a small change.</p>
+            <p>Ten tools ship in the box: remembering, recalling, tasks, the clock, exact arithmetic and the two below. Each one is a single file.</p>
           </li>
           <li>
             <span class="num">05</span>
             <h3>Settings</h3>
             <p>Any service that speaks the OpenAI format: DeepSeek, OpenAI, OpenRouter, Groq, or a local model through Ollama. Change provider without touching code.</p>
+          </li>
+          <li>
+            <span class="num">06</span>
+            <h3>The web</h3>
+            <p>Train times, prices, opening hours, news: Jeeno searches, opens a page, reads it and names it in the reply. No search key needed, and a switch turns it off.</p>
           </li>
         </ul>
       </section>
@@ -620,7 +625,8 @@
           <li><b>No account, no sign-up, no telemetry.</b> There is nothing to log in to.</li>
           <li><b>The API key is sealed</b> with Windows' own encryption (DPAPI) and never written in plain text.</li>
           <li><b>Everything lives in one folder</b> — <code>%APPDATA%\Jeeno</code>: conversations, notes, tasks. Copy it to back up; delete it to be gone.</li>
-          <li><b>The only outbound traffic</b> is the message you send to the AI service you chose, plus its reply.</li>
+          <li><b>The only outbound traffic</b> is the message you send to the AI service you chose, plus its reply — and, when a question needs it, the pages Jeeno reads for you.</li>
+          <li><b>Fetches are jailed.</b> Only public http/https pages; addresses inside your own computer or home network are refused, including after a redirect, and oversized pages are cut off.</li>
           <li><b>Jeeno advises; it never decides.</b> Nothing in the register is reported anywhere.</li>
         </ul>
       </section>
@@ -676,7 +682,7 @@
 
     <footer>
       <div class="wrap">
-        <span>Jeeno 0.2.0 · built by Neeraj Kumar N</span>
+        <span>Jeeno 0.3.0 · built by Neeraj Kumar N</span>
         <nav>
           <a href="https://github.com/nk12Kumar/jeeno-preview/releases">releases</a>
           <a href="#top">top</a>
