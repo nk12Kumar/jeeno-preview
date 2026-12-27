@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jeeno — a sweet machine for your own desk</title>
+    <meta
+      name="description"
+      content="Jeeno is a small, free AI assistant for Windows 11 that runs on your own computer: chat, memory, a task register and tools — no account, no telemetry."
+    />
+    <meta property="og:title" content="Jeeno — a sweet machine for your own desk" />
+    <meta
+      property="og:description"
+      content="A local-first AI assistant for Windows 11. Chat, memory, tasks and tools. Free, portable, no account."
+    />
+    <meta property="og:image" content="shots/welcome.png" />
+    <link rel="icon" href="shots/icon.png" />
+    <style>
+      :root {
+        --ink-0: #0a0e11;
+        --ink-1: #0e1317;
+        --paper: #ece5d8;
+        --paper-soft: #b8b0a1;
+        --muted: #b0a89a;
+        --muted-2: #948d81;
+        --hair: rgba(236, 229, 216, 0.1);
+        --hair-strong: rgba(236, 229, 216, 0.18);
+        --brass: #d7a466;
+        --brass-dim: #a97c45;
+        --sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+        --mono: 'Cascadia Code', Consolas, 'SF Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(820px 460px at 78% -8%, rgba(215, 164, 102, 0.09), transparent 62%),
+          radial-gradient(620px 380px at 2% 102%, rgba(120, 150, 170, 0.06), transparent 60%),
+          var(--ink-0);
+        color: var(--paper);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 26px;
+      }
+
+      .label {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted-2);
+        margin: 0 0 12px;
+      }
+
+      a {
+        color: var(--brass);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(215, 164, 102, 0.35);
+      }
+
+      a:hover {
+        color: #e3b378;
+        border-bottom-color: #e3b378;
+      }
+
+      /* header */
+      .top {
+        border-bottom: 1px solid var(--hair);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(10, 14, 17, 0.86);
+        backdrop-filter: blur(12px);
+      }
+
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        height: 62px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        color: var(--paper);
+      }
+
+      .brand strong {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: 21px;
+        letter-spacing: 0.01em;
+      }
+
+      .brand span {
+        display: none;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted-2);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      nav a {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--paper-soft);
+        border-bottom: 0;
+      }
+
+      nav a:hover {
+        color: var(--brass);
+      }
+
+      /* hero */
+      .hero {
+        padding: 54px 26px 28px;
+      }
+
+      .skyline {
+        display: block;
+        margin-bottom: 22px;
+        opacity: 0.95;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(38px, 6vw, 62px);
+        line-height: 1.06;
+        letter-spacing: -0.015em;
+        color: #f9f3e6;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--brass);
+      }
+
+      .lede {
+        margin: 20px 0 0;
+        max-width: 620px;
+        font-size: 17px;
+        color: var(--paper-soft);
+      }
+
+      .cta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 28px 0 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 22px;
+        border-radius: 8px;
+        background: var(--brass);
+        color: #1a1206;
+        font-weight: 600;
+        font-size: 15px;
+        border: 0;
+      }
+
+      .btn:hover {
+        background: #e3b378;
+        color: #1a1206;
+      }
+
+      .btn small {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.72;
+      }
+
+      .cta .meta {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted-2);
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      .shot {
+        margin: 40px 0 0;
+        border: 1px solid var(--hair-strong);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+        background: #0d1216;
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .shot figcaption {
+        padding: 9px 14px;
+        border-top: 1px solid var(--hair);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted-2);
+      }
+
+      /* sections */
+      section {
+        padding: 62px 26px;
+        border-top: 1px solid var(--hair);
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(26px, 3.4vw, 34px);
+        line-height: 1.15;
+        color: #f7f0e1;
+      }
+
+      .sub {
+        margin: 0 0 30px;
+        color: var(--paper-soft);
+        max-width: 620px;
+      }
+
+      .cards {
+        list-style: none;
+        margin: 30px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 0 34px;
+      }
+
+      .cards li {
+        padding: 16px 0;
+        border-top: 1px dotted var(--hair-strong);
+      }
+
+      .cards li:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .cards .num {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: var(--brass-dim);
+      }
+
+      .cards h3 {
+        margin: 4px 0 4px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #f4ecdd;
+      }
+
+      .cards p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--paper-soft);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .split .shot {
+        margin: 0;
+      }
+
+      .split ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .split li {
+        padding: 10px 0;
+        border-bottom: 1px dotted var(--hair-strong);
+        font-size: 14.5px;
+        color: var(--paper-soft);
+      }
+
+      .split li strong {
+        color: var(--paper);
+        font-weight: 600;
+      }
+
+      .plain {
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+        max-width: 720px;
+        counter-reset: none;
+      }
+
+      .plain li {
+        position: relative;
+        padding: 12px 0 12px 22px;
+        border-bottom: 1px dotted var(--hair-strong);
+        font-size: 15px;
+        color: var(--paper-soft);
+      }
+
+      .plain li::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        top: 12px;
+        color: var(--brass-dim);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .plain li b {
+        color: var(--paper);
+      }
+
+      .steps {
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0 34px;
+      }
+
+      .steps li {
+        padding: 16px 0;
+        border-top: 1px solid var(--hair-strong);
+      }
+
+      .steps .num {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: var(--brass-dim);
+      }
+
+      .steps h3 {
+        margin: 5px 0;
+        font-size: 15.5px;
+        font-weight: 600;
+        color: #f4ecdd;
+      }
+
+      .steps p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--paper-soft);
+      }
+
+      .note {
+        margin-top: 28px;
+        padding: 13px 16px;
+        border: 1px solid var(--hair-strong);
+        border-left: 2px solid var(--brass-dim);
+        border-radius: 5px;
+        font-size: 13.5px;
+        color: var(--paper-soft);
+        max-width: 720px;
+      }
+
+      .note b {
+        color: var(--paper);
+      }
+
+      .name p {
+        max-width: 680px;
+        font-size: 15.5px;
+        color: var(--paper-soft);
+      }
+
+      .name em {
+        color: var(--paper);
+        font-family: var(--serif);
+      }
+
+      footer {
+        border-top: 1px solid var(--hair);
+        padding: 26px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted-2);
+      }
+
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 26px;
+      }
+
+      footer nav {
+        gap: 16px;
+      }
+
+      .credit {
+        margin: 16px auto 0;
+        max-width: 980px;
+        padding: 0 26px;
+        font-family: var(--sans);
+        font-size: 12.5px;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--muted-2);
+        line-height: 1.6;
+      }
+
+      @media (min-width: 760px) {
+        .brand span {
+          display: block;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .split {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        nav a.hide-small {
+          display: none;
+        }
+
+        section {
+          padding: 46px 26px;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#top">
+          <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden>
+            <rect x="1" y="1" width="38" height="38" rx="11" fill="rgba(215,164,102,0.14)" />
+            <path
+              d="M20 8.5c.7 6 3 8.3 9 9-6 .7-8.3 3-9 9-.7-6-3-8.3-9-9 6-.7 8.3-3 9-9Z"
+              fill="#d7a466"
+            />
+          </svg>
+          <span class="brand-name"><strong>Jeeno</strong></span>
+          <span>en iniya iyanthira</span>
+        </a>
+        <nav>
+          <a class="hide-small" href="#what">What it does</a>
+          <a class="hide-small" href="#privacy">Privacy</a>
+          <a href="#setup">Setup</a>
+          <a href="https://github.com/nk12Kumar/jeeno-preview/releases">Releases</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap" style="border-top: 0">
+        <svg class="skyline" width="236" height="80" viewBox="0 0 236 80" aria-hidden>
+          <g fill="none" stroke="rgba(236,229,216,0.24)">
+            <rect x="0.5" y="34.5" width="33" height="45" />
+            <rect x="40.5" y="16.5" width="25" height="63" />
+            <rect x="72.5" y="42.5" width="39" height="37" />
+            <rect x="118.5" y="8.5" width="29" height="71" />
+            <rect x="154.5" y="28.5" width="43" height="51" />
+            <rect x="204.5" y="36.5" width="27" height="43" />
+          </g>
+          <g fill="rgba(236,229,216,0.16)">
+            <!-- tower 1 -->
+            <rect x="5" y="40" width="3" height="3" /><rect x="12" y="40" width="3" height="3" /><rect x="19" y="47" width="3" height="3" /><rect x="26" y="54" width="3" height="3" /><rect x="5" y="61" width="3" height="3" /><rect x="19" y="61" width="3" height="3" /><rect x="26" y="68" width="3" height="3" />
+            <!-- tower 2 -->
+            <rect x="45" y="22" width="3" height="3" /><rect x="52" y="29" width="3" height="3" /><rect x="59" y="36" width="3" height="3" /><rect x="45" y="50" width="3" height="3" /><rect x="59" y="57" width="3" height="3" /><rect x="52" y="64" width="3" height="3" /><rect x="45" y="71" width="3" height="3" />
+            <!-- tower 3 -->
+            <rect x="77" y="48" width="3" height="3" /><rect x="84" y="48" width="3" height="3" /><rect x="91" y="55" width="3" height="3" /><rect x="98" y="48" width="3" height="3" /><rect x="105" y="55" width="3" height="3" /><rect x="77" y="62" width="3" height="3" /><rect x="91" y="62" width="3" height="3" /><rect x="105" y="69" width="3" height="3" />
+            <!-- tower 4 -->
+            <rect x="123" y="14" width="3" height="3" /><rect x="130" y="21" width="3" height="3" /><rect x="137" y="14" width="3" height="3" /><rect x="123" y="35" width="3" height="3" /><rect x="137" y="42" width="3" height="3" /><rect x="130" y="49" width="3" height="3" /><rect x="123" y="56" width="3" height="3" /><rect x="137" y="63" width="3" height="3" />
+            <!-- tower 5 -->
+            <rect x="159" y="34" width="3" height="3" /><rect x="166" y="41" width="3" height="3" /><rect x="173" y="34" width="3" height="3" /><rect x="180" y="48" width="3" height="3" /><rect x="187" y="41" width="3" height="3" /><rect x="159" y="55" width="3" height="3" /><rect x="173" y="62" width="3" height="3" /><rect x="187" y="69" width="3" height="3" />
+            <!-- tower 6 -->
+            <rect x="209" y="42" width="3" height="3" /><rect x="216" y="49" width="3" height="3" /><rect x="223" y="42" width="3" height="3" /><rect x="209" y="56" width="3" height="3" /><rect x="223" y="63" width="3" height="3" />
+          </g>
+          <g fill="#d7a466">
+            <rect x="137" y="28" width="3" height="3" />
+            <rect x="52" y="43" width="3" height="3" />
+            <rect x="180" y="55" width="3" height="3" />
+          </g>
+        </svg>
+
+        <p class="label">version 0.2.0 · windows 11 · free</p>
+        <h1>A sweet machine<br />for your own desk.</h1>
+        <p class="lede">
+          Jeeno is a small AI assistant that lives on your computer. It talks, remembers what matters,
+          keeps your register of tasks and uses real tools — with no account, no subscription, and
+          nothing leaving your machine but the words you send.
+        </p>
+        <div class="cta">
+          <a
+            class="btn"
+            href="https://github.com/nk12Kumar/jeeno-preview/releases/latest/download/Jeeno-Portable-0.2.0.exe"
+          >
+            Download for Windows <small>portable · no install</small>
+          </a>
+          <span class="meta">100 mb · windows 11 · bring your own api key</span>
+        </div>
+
+        <figure class="shot">
+          <img src="shots/welcome.png" alt="Jeeno's opening screen: a skyline of towers with a few lit windows, a serif greeting and the register" />
+          <figcaption>the register — one lit window</figcaption>
+        </figure>
+      </section>
+
+      <section id="what" class="wrap">
+        <p class="label">what it does</p>
+        <h2>Five things, done properly.</h2>
+        <p class="sub">
+          Not a demonstration and not a dozen half-features. A small set that works every day, built so
+          more can be added without breaking what is here.
+        </p>
+
+        <ul class="cards">
+          <li>
+            <span class="num">01</span>
+            <h3>Conversation</h3>
+            <p>Answers stream in as they are written. Every conversation is an entry in the register, kept on disk.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Memory</h3>
+            <p>Tell it once — your name, how you like answers, what you are working on. Notes are carried into every conversation and you can read, add or delete them.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>The register</h3>
+            <p>Ask for something to be done later and it is written down. Tick it off yourself, or tell Jeeno to.</p>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <h3>Tools</h3>
+            <p>Eight tools ship in the box: remembering, recalling, tasks, the clock and exact arithmetic. Each one is a single file, so adding web search later is a small change.</p>
+          </li>
+          <li>
+            <span class="num">05</span>
+            <h3>Settings</h3>
+            <p>Any service that speaks the OpenAI format: DeepSeek, OpenAI, OpenRouter, Groq, or a local model through Ollama. Change provider without touching code.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap">
+        <div class="split">
+          <figure class="shot">
+            <img src="shots/chat.png" alt="A Jeeno conversation showing two tool lines and the assistant's answer" />
+            <figcaption>every action is on the record</figcaption>
+          </figure>
+          <div>
+            <p class="label">honesty</p>
+            <h2>It shows you what it did.</h2>
+            <ul>
+              <li><strong>Tool lines.</strong> When Jeeno remembers something, adds a task or does arithmetic, the step appears above the answer.</li>
+              <li><strong>No invented numbers.</strong> Every count on screen — memory, tasks, messages — comes from your own database.</li>
+              <li><strong>Plain failures.</strong> A rejected key, a dead address, a rate limit: each becomes one sentence you can act on, and the conversation survives.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy" class="wrap">
+        <p class="label">the other side of the story</p>
+        <h2>No state. No register-keepers.</h2>
+        <p class="sub">
+          In the novel, a central computer records everything its citizens do. Jeeno is the opposite by
+          design: the machine is yours, and the record stays with you.
+        </p>
+        <ul class="plain">
+          <li><b>No account, no sign-up, no telemetry.</b> There is nothing to log in to.</li>
+          <li><b>The API key is sealed</b> with Windows' own encryption (DPAPI) and never written in plain text.</li>
+          <li><b>Everything lives in one folder</b> — <code>%APPDATA%\Jeeno</code>: conversations, notes, tasks. Copy it to back up; delete it to be gone.</li>
+          <li><b>The only outbound traffic</b> is the message you send to the AI service you chose, plus its reply.</li>
+          <li><b>Jeeno advises; it never decides.</b> Nothing in the register is reported anywhere.</li>
+        </ul>
+      </section>
+
+      <section id="setup" class="wrap">
+        <p class="label">setup</p>
+        <h2>Three steps, one minute.</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>Download and run</h3>
+            <p>One portable <code>.exe</code>. No installation; nothing is added to your system.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>Pick a service</h3>
+            <p>Open Settings → Service. The common providers are pre-filled. Fully offline works too, through Ollama.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>Paste your key</h3>
+            <p>Press <em>Test connection</em>. You should see the model answer in a second, then chat.</p>
+          </li>
+        </ol>
+        <div class="note">
+          <b>About the Windows warning.</b> The build is not code-signed, so SmartScreen may say
+          "Windows protected your PC" the first time. Choose <b>More info → Run anyway</b>. That warning
+          appears for any unsigned app; it is not a sign that this one is unsafe. The source is available
+          on request and every release is built from it.
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="split">
+          <div>
+            <p class="label">the name</p>
+            <h2>Why Jeeno?</h2>
+            <p class="name-copy">
+              Jeeno is the household robot in Sujatha's <em>En Iniya Iyanthira</em> (1980) and
+              <em>Meendum Jeeno</em> (1981): a domestic machine in a country where everything is
+              recorded, that ends up more human than the system around it. The interface borrows that
+              contrast — steel and typed forms for the state, warm paper and brass for the household —
+              and the memory it keeps is the story's real subject.
+            </p>
+          </div>
+          <figure class="shot">
+            <img src="shots/settings.png" alt="Jeeno's settings screen with numbered sections" />
+            <figcaption>settings — a form, numbered like one</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Jeeno 0.2.0 · built by Neeraj Kumar N</span>
+        <nav>
+          <a href="https://github.com/nk12Kumar/jeeno-preview/releases">releases</a>
+          <a href="#top">top</a>
+        </nav>
+      </div>
+      <p class="credit">
+        Named after a character created by Sujatha Rangarajan. An unofficial tribute, not affiliated with
+        the author's estate. Jeeno is free to use; model replies can be wrong, so check what matters.
+      </p>
+    </footer>
+  </body>
+</html>
