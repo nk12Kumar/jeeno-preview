@@ -3,7 +3,7 @@
 **A small, local-first AI assistant for Windows 11.** One portable `.exe`, no account, no server; your chats,
 memory, tasks and the key all stay on your own machine.
 
-**[Live page](https://nk12Kumar.github.io/jeeno-preview/)** · **[Download 0.13.0](https://github.com/nk12Kumar/jeeno-preview/releases/latest/download/Jeeno-Portable-0.13.0.exe)** (portable, ~108 MiB, no install)
+**[Live page](https://nk12Kumar.github.io/jeeno-preview/)** · **[Download 0.13.0](https://github.com/nk12Kumar/jeeno-preview/releases/latest/download/Jeeno-Portable-0.14.0.exe)** (portable, ~98 MiB, no install)
 
 ![The opening screen](shots/welcome.png)
 
@@ -39,7 +39,7 @@ memory, tasks and the key all stay on your own machine.
 
 ## Getting started
 
-1. Download `Jeeno-Portable-0.13.0.exe` from [releases](https://github.com/nk12Kumar/jeeno-preview/releases).
+1. Download `Jeeno-Portable-0.14.0.exe` from [releases](https://github.com/nk12Kumar/jeeno-preview/releases).
 2. Run it. Unsigned build: **More info → Run anyway** the first time.
 3. Settings → **01 Service** → pick a provider. Free options are listed: **Google Gemini free tier**,
    **Groq free tier**, **OpenRouter** (`:free` models) and **Ollama** (no key, offline). Paste a key and press
